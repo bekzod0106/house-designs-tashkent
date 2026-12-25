@@ -359,10 +359,11 @@ async function renderTour() {
     return { node, away, at: link.at };
   });
   const hadFocus = $('arrows').contains(document.activeElement) || $('away').contains(document.activeElement);
+  for (const { node } of links) node.hidden = true; // placed once the picture is there
   $('arrows').replaceChildren(...links.map((l) => l.node));
   $('away-list').replaceChildren(...links.map((l) => l.away));
   $('away').hidden = !links.length;
-  $('pano-note').textContent = url ? '' : 'Панорама скоро появится';
+  $('pano-note').textContent = url ? 'Загружается…' : 'Панорама скоро появится';
 
   try {
     panoPromise ??= import('./pano.js').then((m) => m.createPano($('pano'), {
@@ -378,7 +379,7 @@ async function renderTour() {
     if (shown === null || shownRoom !== key) return;
     $('pano-note').textContent = shown ? '' : 'Панорама скоро появится';
     // warm the cache for the rooms next door
-    for (const link of point.links) {
+    for (const link of smallScreen.matches ? point.links.slice(0, 3) : point.links) {
       const next = panoUrl(link.to);
       if (next) new Image().src = next;
     }
@@ -487,14 +488,15 @@ let lastManifest = '';
 async function refresh() {
   try {
     const response = await fetch('api/manifest.json');
-    if (!response.ok) return;
+    if (!response.ok) throw new Error(`manifest ${response.status}`);
     const text = await response.text();
     if (text === lastManifest) return;
     lastManifest = text;
     manifest = JSON.parse(text);
     renderAll();
   } catch {
-    // server stopped: keep what is already on screen
+    // keep what is already on screen; with nothing loaded yet, a weak connection gets another try
+    if (!lastManifest) setTimeout(refresh, 3000);
   }
 }
 

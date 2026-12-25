@@ -77,7 +77,7 @@ export function createViewer(host, { door, labels }) {
   back.position.set(-30, 18, 6);
   back.target.position.set(7.9, 0, -12);
   scene.add(back, back.target);
-  new HDRLoader().load('env/sky.hdr', (hdr) => {
+  const loadSky = () => new HDRLoader().load('env/sky.hdr', (hdr) => {
     const generator = new THREE.PMREMGenerator(renderer);
     scene.environment = generator.fromEquirectangular(hdr).texture;
     scene.environmentIntensity = 0.85;
@@ -85,6 +85,9 @@ export function createViewer(host, { door, labels }) {
     generator.dispose();
     draw();
   });
+  loadSky();
+  // phones drop the picture of a page left in the background; the sky light must be made again
+  canvas.addEventListener('webglcontextrestored', loadSky);
 
   // low warm sun from azimuth 290, as in the renders
   const sun = new THREE.DirectionalLight('#ffe8cf', 2.6);
@@ -322,12 +325,15 @@ export function createViewer(host, { door, labels }) {
     if (!root) return;
     scene.remove(root);
     root.traverse((node) => {
+      if (node.isInstancedMesh) node.dispose();
       if (node.geometry && !node.geometry.userData.shared) node.geometry.dispose();
       if (node.material && !node.material.userData.shared) node.material.dispose();
     });
   }
 
+  let request = 0; // a slow model must not replace the one asked for after it
   function clear() {
+    request += 1;
     release(model);
     model = null;
     draw();
@@ -335,7 +341,12 @@ export function createViewer(host, { door, labels }) {
 
   return {
     async load(url, label) {
+      const id = ++request;
       const next = await fetchScene(url);
+      if (id !== request) {
+        release(next);
+        return;
+      }
       clear();
       model = next;
       let high = 8;

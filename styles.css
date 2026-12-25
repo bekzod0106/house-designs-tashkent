@@ -235,3 +235,15 @@ aside { max-height: calc(100svh - 118px); overflow-y: auto; padding: 4px; }
   .houses { gap: 16px 8px; }
 }
 @media (pointer: coarse), (max-width: 760px) { .hint .keys { display: none; } }
+
+/* fingers need larger targets than a mouse */
+@media (pointer: coarse) {
+  select { font-size: 16px; }
+  .full, #away-list button, .room-label, #plan-tabs button { min-height: 40px; }
+  .room-label.is-dot { width: 32px; min-width: 32px; height: 32px; min-height: 32px; }
+}
+/* a phone on its side: leave room to scroll past the picture */
+@media (max-height: 500px) {
+  .bar { position: static; }
+  .viewport:not(.covering):not(:fullscreen), .pano-wrap:not(.covering):not(:fullscreen) .pano { height: 72svh; min-height: 0; }
+}

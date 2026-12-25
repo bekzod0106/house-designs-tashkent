@@ -127,6 +127,8 @@ export function createPano(host, { onView }) {
     draw();
   }).observe(host);
 
+  canvas.addEventListener('webglcontextrestored', draw);
+
   function dispose(mesh) {
     scene.remove(mesh);
     mesh.material.map?.dispose();
