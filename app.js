@@ -542,5 +542,8 @@ try {
 }
 await refresh();
 route();
+// fetch the 3D code while the ten houses are being looked at, so the first model opens sooner
+const warm = () => setTimeout(() => import('./viewer3d.js').catch(() => {}), 500);
+if (document.readyState === 'complete') warm(); else addEventListener('load', warm, { once: true });
 // a published copy never changes; the local one gains renders as they finish
 if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') setInterval(() => { if (!document.hidden && !$('lightbox').open) refresh(); }, 20000);
