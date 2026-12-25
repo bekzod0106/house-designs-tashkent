@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Десять домов для участка 15,8 × 24,9 м</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Десять домов для участка 15,8 × 24,9 м">
+  <meta property="og:url" content="https://bekzod0106.github.io/house-designs-tashkent/">
+  <meta property="og:image" content="https://bekzod0106.github.io/house-designs-tashkent/social.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <section id="home" aria-labelledby="h-home">
+      <header class="home-head">
+        <h1 id="h-home">Десять домов для одного участка</h1>
+        <p class="dim"><span>Ташкент, участок 15,8 × 24,9 м</span></p>
+      </header>
+      <ul class="houses" id="houses"></ul>
+    </section>
+
+    <div id="house" hidden>
+      <header class="bar">
+        <button type="button" class="back">← Назад</button>
+        <div>
+          <h1 id="house-name" tabindex="-1"></h1>
+          <p id="house-line"></p>
+        </div>
+      </header>
+
+      <section class="model" aria-label="Дом в 3D">
+        <div class="controls">
+          <div class="buttons" role="group" aria-label="Готовые виды">
+            <button type="button" data-view="overview">Обзор</button>
+            <button type="button" data-view="front">Фасад</button>
+            <button type="button" data-view="street">С улицы</button>
+            <button type="button" data-view="top">Сверху</button>
+            <button type="button" data-view="yard">Двор</button>
+          </div>
+          <div class="buttons" role="group" aria-label="Масштаб">
+            <button type="button" id="zoom-in" aria-label="Приблизить">+</button>
+            <button type="button" id="zoom-out" aria-label="Отдалить">−</button>
+          </div>
+          <label class="check"><input type="checkbox" id="show-roof" checked> Крыша</label>
+          <label class="check"><input type="checkbox" id="show-floor2" checked> Второй этаж</label>
+          <label class="check"><input type="checkbox" id="show-basement"> Подвал</label>
+          <button type="button" class="primary enter">Войти в дом</button>
+        </div>
+        <div class="viewport" id="viewport">
+          <p class="stage-note" id="model-note" role="status"></p>
+          <div id="room-labels"></div>
+          <p class="layer-note" id="layer-note" role="status"></p>
+          <button type="button" class="door enter" id="door" hidden><span aria-hidden="true">↓</span> Вход</button>
+        </div>
+        <p class="hint">Мышь или палец: вращение, колесо или щипок: масштаб.<span class="keys"> С клавиатуры на модели: стрелки вращают, плюс и минус приближают.</span> Без крыши или второго этажа видны комнаты с мебелью. Свет и материалы в 3D проще, чем на фотографиях.</p>
+      </section>
+
+      <section aria-labelledby="h-rooms">
+        <div class="head"><h2 id="h-rooms">Помещения</h2><p class="dim"><span id="scheme-name"></span></p></div>
+        <div id="gallery"></div>
+      </section>
+
+      <section aria-labelledby="h-shots">
+        <div class="head"><h2 id="h-shots">Ракурсы фасада</h2><p class="dim"><span>ширина участка 15,8 м</span></p></div>
+        <ul class="tiles" id="shot-list"></ul>
+      </section>
+
+      <section aria-labelledby="h-compare">
+        <div class="head"><h2 id="h-compare">Сравнение</h2><p class="dim"><span>одна камера для всех вариантов</span></p></div>
+        <div class="controls">
+          <label>Первый <select id="cmp-a"></select></label>
+          <label>Второй <select id="cmp-b"></select></label>
+          <label>Ракурс <select id="cmp-shot"></select></label>
+          <fieldset class="segmented">
+            <legend class="sr">Способ сравнения</legend>
+            <label><input type="radio" name="cmp-mode" value="curtain" checked><span>Шторка</span></label>
+            <label><input type="radio" name="cmp-mode" value="side"><span>Рядом</span></label>
+          </fieldset>
+        </div>
+        <div class="compare" id="cmp-stage">
+          <figure class="side" id="side-a"><div class="slot"></div><figcaption></figcaption></figure>
+          <figure class="side" id="side-b"><div class="slot"></div><figcaption></figcaption></figure>
+          <div class="divider" aria-hidden="true"></div>
+          <input type="range" id="cmp-range" min="0" max="100" value="50" step="1" aria-label="Положение шторки: доля первого варианта в процентах">
+        </div>
+      </section>
+
+      <section aria-labelledby="h-facts">
+        <div class="head"><h2 id="h-facts">Данные проекта</h2><p class="dim"><span>глубина участка 24,9 м</span></p></div>
+        <div class="facts">
+          <figure>
+            <div id="site-plan" role="img" aria-label="План участка 15,8 на 24,9 метра: дом в дальней части, двор и навес у улицы"></div>
+            <figcaption>Участок и первый этаж по чертежам. Улица внизу.</figcaption>
+          </figure>
+          <div>
+            <dl class="key">
+              <div><dt>Участок</dt><dd>15,8 × 24,9 м, 393 м²</dd></div>
+              <div><dt>Дом на плане</dt><dd>во всю ширину участка, от 10,25 до 22,9 м от улицы</dd></div>
+              <div><dt>Этажей по плану</dt><dd>2</dd></div>
+              <div><dt>Подвал</dt><dd>предложение, нет в исходном плане</dd></div>
+              <div><dt>Забор на улицу</dt><dd>глухой, 3,0 м</dd></div>
+            </dl>
+            <div id="room-tables"></div>
+          </div>
+        </div>
+        <h3>Допущения</h3>
+        <p class="intro">Этих размеров нет в чертежах. Они приняты для визуализации и требуют проверки архитектором.</p>
+        <ul class="assumptions">
+          <li>Цоколь 0,45 м, потолки 3,2 м, высота этажа 3,5 м</li>
+          <li>Лестница: 20 подступенков по 175 мм, начало справа</li>
+          <li>Забор 3,0 м</li>
+          <li>Низ окон 0,3 м и верх 2,8 м от пола этажа; окно лестницы по месту</li>
+          <li>Подвал высотой 2,9 м целиком: в планах заказчика его нет</li>
+        </ul>
+        <p class="notice">Изображения и модель показывают, как дом может выглядеть. Это визуализация, а не строительная документация.</p>
+      </section>
+    </div>
+
+    <div id="tour" hidden>
+      <header class="bar">
+        <button type="button" class="back">← Назад</button>
+        <div aria-live="polite">
+          <h1 id="tour-name" tabindex="-1"></h1>
+          <p id="tour-meta"></p>
+        </div>
+      </header>
+      <div class="tour-layout">
+        <div>
+          <div class="pano-wrap" id="pano-wrap">
+            <div class="pano" id="pano">
+              <p class="stage-note" id="pano-note" role="status"></p>
+              <div id="arrows" role="group" aria-label="Переходы"></div>
+            </div>
+            <div class="away" id="away" role="group" aria-labelledby="away-title">
+              <span id="away-title">Отсюда:</span>
+              <div id="away-list"></div>
+            </div>
+          </div>
+          <p class="hint">Тяните мышью или пальцем, чтобы осмотреться.<span class="keys"> С клавиатуры на панораме: стрелки поворачивают, плюс и минус приближают.</span></p>
+        </div>
+        <aside aria-label="План и фотографии">
+          <div class="tabs" role="group" aria-label="Уровень плана" id="plan-tabs"></div>
+          <p class="proposal" id="plan-proposal" hidden>Подвал: предложение, нет в исходном плане</p>
+          <div id="tour-plan"></div>
+          <ul class="tiles small" id="tour-photos"></ul>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="lightbox" aria-labelledby="lb-caption">
+    <div class="lb-stage" id="lb-stage"></div>
+    <div class="lb-bar">
+      <button type="button" id="lb-prev" aria-label="Предыдущее изображение">←</button>
+      <p id="lb-caption" aria-live="polite"></p>
+      <button type="button" id="lb-go">Перейти в это помещение</button>
+      <button type="button" id="lb-next" aria-label="Следующее изображение">→</button>
+      <button type="button" id="lb-close">Закрыть</button>
+    </div>
+  </dialog>
+</body>
+</html>
